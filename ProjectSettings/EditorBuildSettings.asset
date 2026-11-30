@@ -8,10 +8,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TitleScreen.unity
     guid: 91e263bc65fff8040ae5799bec85ac88
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/OUTOFDATE/MainLevelOUTDATED.unity
     guid: fe958358a216324438d547a4e5dfe96e
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MainLevelCOPY.unity
     guid: f3f0a584422e1bd428c44d18b117834c
   - enabled: 0
@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/kristina_env.unity
     guid: d6addd2108a1fc74a846b6ad04b659a2
+  - enabled: 1
+    path: Assets/Scenes/EndingScreen.unity
+    guid: 680c899604b03e64783138a22b0f07b9
+  - enabled: 1
+    path: Assets/Scenes/MainLevel.unity
+    guid: 6638425cacef07646913ad2f6842c394
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 718330fad79dd784fb6f4517e1024f50, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: fd09001709e3f314fb6c31aa32f2143b, type: 2}
