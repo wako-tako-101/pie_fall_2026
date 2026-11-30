@@ -8,12 +8,14 @@ public class PuzzleManager : MonoBehaviour
     public bool EarthPlate = false;
     public bool WindPlate = false;
     [SerializeField] GameObject door;
+    [SerializeField] GameObject levelCompleteVolume;
 
     public void CompleteSequence()
     {
         if (FirePlate && WaterPlate && EarthPlate && WindPlate)
         {
             door.SetActive(false);
+            levelCompleteVolume.SetActive(true);
         }
     }
     public void WindPlatePressed() => WindPlate = true;
