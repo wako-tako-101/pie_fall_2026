@@ -9,6 +9,10 @@ public class PuzzleManager : MonoBehaviour
     public bool WindPlate = false;
     [SerializeField] GameObject door;
     [SerializeField] GameObject levelCompleteVolume;
+    [SerializeField] GameObject tabletColor;
+    [SerializeField] GameObject tabletNoColor;
+    [SerializeField] VRGuideCompanion whisp;
+ 
 
     public void CompleteSequence()
     {
@@ -23,5 +27,13 @@ public class PuzzleManager : MonoBehaviour
     public void WaterPlatePressed() => WaterPlate = true;
     public void FirePlatePressed() => FirePlate = true;
     public void Pass() => TutorialPass = true;
+    public void EnableTabletColor()
+    {
+        if (FirePlate && WindPlate && WaterPlate && EarthPlate)
+        {
+            tabletNoColor.SetActive(false);
+            tabletColor.SetActive(true);
+        }
+    }
 
 }
