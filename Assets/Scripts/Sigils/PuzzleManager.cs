@@ -7,6 +7,7 @@ public class PuzzleManager : MonoBehaviour
     public bool WaterPlate = false;
     public bool EarthPlate = false;
     public bool WindPlate = false;
+    public bool allPlatesCompleted = false;
     [SerializeField] GameObject door;
     [SerializeField] GameObject levelCompleteVolume;
     [SerializeField] GameObject tabletColor;
@@ -18,6 +19,7 @@ public class PuzzleManager : MonoBehaviour
     {
         if (FirePlate && WaterPlate && EarthPlate && WindPlate)
         {
+            allPlatesCompleted = true;
             door.SetActive(false);
             levelCompleteVolume.SetActive(true);
         }
