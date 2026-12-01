@@ -106,7 +106,7 @@ public class AudioManager : MonoBehaviour
     {
         if(musicDictionary.ContainsKey(clipName))
         {
-            if (musicSource.isPlaying)
+            if (musicSource.isPlaying && musicSource.clip == musicDictionary[clipName])
             {
                 Debug.Log("Music is already playing.");
                 return;
