@@ -37,7 +37,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Playback Settings")]
     [SerializeField] private bool isMuted = false;
-    [SerializeField] private bool isLooping = false;
+    [SerializeField] private bool isLooping = true;
 
 
     [Header("Audio Library")]
@@ -94,6 +94,7 @@ public class AudioManager : MonoBehaviour
         if(musicSource == null) musicSource = GetComponent<AudioSource>();
         if(sfxSource == null) sfxSource = GetComponent<AudioSource>();
 
+        StopMusic();
         musicSource.playOnAwake = true;
         sfxSource.playOnAwake = false;
 
@@ -115,6 +116,7 @@ public class AudioManager : MonoBehaviour
             musicSource.Stop();
             musicSource.clip = musicDictionary[clipName];
             musicSource.Play();
+            Debug.Log("Playing music: " + clipName);
         }
         else
         {
@@ -139,6 +141,7 @@ public class AudioManager : MonoBehaviour
             }
 
             sfxSource.PlayOneShot(sfxDictionary[clipName]);
+            Debug.Log("Playing SFX: " + clipName);
         }
         else
         {
@@ -262,11 +265,20 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         musicSource.loop = isLooping;
         sfxSource.loop = isLooping;
 
         //the saved volumes are the source of truth, not wherever the sliders happen to sit
         ConnectSliders(musicVolumeSlider, sfxVolumeSlider, allVolumeSlider);
         ApplyVolume();
+
+        //check for levelaudiomanager
+        GameObject levelAudioManager = GameObject.Find("LevelAudioManager");
+        if(levelAudioManager != null && levelAudioManager.TryGetComponent(out LevelDetect levelDetect))
+        {
+            Debug.Log("LevelAudioManager found. Playing song: " + levelDetect.songName);
+            PlayMusic(levelDetect.songName);
+        }
     }
 }
